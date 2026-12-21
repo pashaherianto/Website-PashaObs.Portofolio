@@ -10,9 +10,15 @@ document.querySelectorAll(SEL).forEach(el=>{
   if(!calm&&el.classList.contains('project'))el.style.rotate=`${.5-y} ${x-.5} 0 ${Math.hypot(x-.5,y-.5)*7}deg`};
  const off=()=>{el.classList.remove('lit','pressed');el.style.rotate=''};
  el.addEventListener('pointermove',move,{passive:true});
- el.addEventListener('pointerdown',e=>{move(e);el.classList.add('pressed')},{passive:true});
- el.addEventListener('pointerup',e=>e.pointerType==='mouse'?el.classList.remove('pressed'):setTimeout(off,220));
- el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off);
+ let hold;
+ el.addEventListener('pointerdown',e=>{clearTimeout(hold);move(e);el.classList.add('pressed');
+  if(el.classList.contains('gc')&&!calm){const r=el.getBoundingClientRect(),d=document.createElement('i');d.className='ripple';
+   d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';el.append(d);setTimeout(()=>d.remove(),750)}},{passive:true});
+ // di layar sentuh, efek ditahan sebentar agar sempat terlihat setelah jari diangkat
+ const release=e=>{if(e.pointerType==='mouse')return el.classList.remove('pressed');
+  setTimeout(()=>el.classList.remove('pressed'),180);clearTimeout(hold);hold=setTimeout(off,700)};
+ el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
 });
 const bar=document.querySelector('.topbar'),f=()=>bar.classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',f,{passive:true});f();
