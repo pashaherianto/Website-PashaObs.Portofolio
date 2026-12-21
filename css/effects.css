@@ -68,3 +68,6 @@ html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875
 .ripple{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(196,170,255,.35) 55%,transparent 72%);animation:ripple .75s ease-out forwards}
 @keyframes ripple{to{transform:scale(18);opacity:0}}
 .topbar.topbar{position:fixed!important;z-index:1000!important}
+/* Kartu bisa ditarik */
+.float-card.float-card.glass{animation:none;z-index:5;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:scale .18s,box-shadow .35s}
+.float-card.float-card.glass:active{cursor:grabbing}

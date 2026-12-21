@@ -40,6 +40,7 @@ function sphere(t,dark){
   const col=dark?'205,200,255':'86,72,140', P=nodes.map(project);
   o.clearRect(0,0,SW,SH);
   const bx=sc.getBoundingClientRect();orb=P.map(p=>[p.x+bx.left,p.y+bx.top+scrollY]);
+  window.cards&&window.cards(o,sc,project,nodes,dark);
   if(window.glSphere&&window.glSphere(SW,SH,yaw+tilt,pitch,reduced?0:t,mouse,dark))return;
   const gl=o.createRadialGradient(SW/2,SH/2,0,SW/2,SH/2,R*1.35);
   gl.addColorStop(0,'rgba(150,140,230,.16)');gl.addColorStop(1,'rgba(150,140,230,0)');
