@@ -1,6 +1,6 @@
 // Rasi zodiak tersembunyi (bentuk disederhanakan) dan ornamen langit.
 (()=>{
-const base=document.querySelector('#starfield');if(!base)return;
+const base=document.querySelector('#ambient-canvas');if(!base)return;
 const c=document.createElement('canvas'),g=c.getContext('2d');c.setAttribute('aria-hidden','true');
 c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none';
 c.style.zIndex=getComputedStyle(base).zIndex;base.after(c);
