@@ -55,13 +55,13 @@ function sphere(t,dark){
 
 // ambil partikel dari bentuk huruf hero yang sebenarnya
 function sample(){
-  const c=document.createElement('canvas');c.width=W;c.height=H;
+  const c=document.createElement('canvas');c.width=W;c.height=H*2;
   const x=c.getContext('2d',{willReadFrequently:true}),walk=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT),range=document.createRange();
   let n;while(n=walk.nextNode()){const st=getComputedStyle(n.parentElement);x.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;x.textBaseline='middle';
     for(const m of n.data.matchAll(/\S+/g)){range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);const r=range.getBoundingClientRect();
       x.fillText(st.textTransform==='uppercase'?m[0].toUpperCase():m[0],r.left,r.top+scrollY+r.height/2,r.width)}}
-  const a=x.getImageData(0,0,W,H).data,all=[];
-  for(let y=0;y<H;y+=4)for(let i=0;i<W;i+=4)if(a[(y*W+i)*4+3]>120)all.push([i,y]);
+  const a=x.getImageData(0,0,W,H*2).data,all=[];
+  for(let y=0;y<H*2;y+=4)for(let i=0;i<W;i+=4)if(a[(y*W+i)*4+3]>120)all.push([i,y]);
   const step=Math.max(1,all.length/(W<700?700:1600)),out=[];
   for(let i=0;i<all.length;i+=step){const [px,py]=all[i|0];out.push({x:px,y:py,s:stars[rnd()*stars.length|0],d:rnd()*.3,bend:(rnd()-.5)*90})}
   orb.forEach(([x,y])=>out.push({x,y,s:stars[rnd()*stars.length|0],d:rnd()*.3,bend:(rnd()-.5)*90}));
@@ -111,9 +111,9 @@ if(window.Lenis&&!reduced){lenis=new Lenis({duration:1.15,wheelMultiplier:.9});
   else requestAnimationFrame(function r(t){lenis.raf(t);requestAnimationFrame(r)})}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');if(lenis){e.preventDefault();lenis.scrollTo(a.getAttribute('href'))}}));
 
-const setProgress=p=>{progress=p;if(!reduced){const k=clamp(p*2.5);sc.parentElement.style.opacity=1-clamp(p*1.6);copy.style.opacity=1-k;copy.style.filter=k?`blur(${k*8}px)`:'';copy.style.pointerEvents=k>.9?'none':''}};
+const setProgress=p=>{progress=p;if(!reduced){const k=clamp(p*2.5);sc.parentElement.style.opacity=W>850?1-clamp(p*1.6):1;copy.style.opacity=1-k;copy.style.filter=k?`blur(${k*8}px)`:'';copy.style.pointerEvents=k>.9?'none':''}};
 if(hasGsap){
-  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'70% top',onUpdate:s=>setProgress(s.progress),onRefresh:s=>setProgress(s.progress)});
+  ScrollTrigger.create({trigger:'.hero',start:()=>innerWidth>850?'top top':'38% top',end:()=>innerWidth>850?'70% top':'92% top',onUpdate:s=>setProgress(s.progress),onRefresh:s=>setProgress(s.progress)});
   if(!reduced){
     gsap.from('.hero-copy > *',{y:22,opacity:0,duration:1,stagger:.12,ease:'power3.out'});
     gsap.utils.toArray('.reveal').forEach(el=>gsap.from(el,{opacity:0,y:30,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));

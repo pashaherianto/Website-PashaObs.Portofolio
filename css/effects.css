@@ -71,3 +71,23 @@ html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875
 /* Kartu bisa ditarik */
 .float-card.float-card.glass{animation:none;z-index:5;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:scale .18s,box-shadow .35s}
 .float-card.float-card.glass:active{cursor:grabbing}
+/* Globe cakrawala dan bintang tautan */
+.contact.contact{position:relative;overflow:hidden;padding-bottom:380px}
+.contact-inner{position:relative;z-index:2}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:390px}
+.horizon canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.star-link{position:absolute;width:48px;height:48px;margin:-24px;display:grid;place-items:center;z-index:3;transition:opacity .4s}
+.star-link:before{content:"";width:13px;height:13px;border-radius:50%;background:#ffe2bc;box-shadow:0 0 0 5px rgba(255,226,188,.2),0 0 22px 6px rgba(255,210,150,.55);animation:beacon 2.4s ease-in-out infinite}
+@keyframes beacon{50%{scale:1.35}}
+.star-link span{position:absolute;bottom:42px;white-space:nowrap;padding:8px 14px;border-radius:999px;border:1px solid rgba(231,218,255,.45);background:rgba(76,29,149,.55);backdrop-filter:blur(8px);color:#fff;font-size:13px;opacity:0;translate:0 6px;pointer-events:none;transition:.25s}
+.star-link:is(:hover,:focus-visible,.open) span{opacity:1;translate:none;pointer-events:auto}
+.star-link.away{opacity:0;pointer-events:none}
+/* Ponsel: globe di atas judul */
+@media(max-width:850px){
+ .contact.contact{padding-bottom:290px}.horizon{height:300px}
+ .hero.hero{height:auto;min-height:100svh}
+ .hero .hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:88px;padding-bottom:40px}
+ .hero .hero-art{order:-1;width:100%;height:42svh;min-height:290px}
+ .float-card.fc1{top:auto;right:auto;bottom:2%;left:0}.float-card.fc2{top:4%;right:0;bottom:auto;left:auto}
+ .hero .scroll-cue{display:none}
+}
