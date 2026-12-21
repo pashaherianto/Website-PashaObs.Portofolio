@@ -102,3 +102,8 @@ html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875
 @media(min-width:851px){.nav{position:relative}}
 .nav a:not(.contact-link){background:none}
 @media(prefers-reduced-motion:reduce){.droplet{display:none}.float-card.glass{animation:none!important}}
+
+/* Navbar berbentuk kapsul */
+.droplet{transition:opacity .6s}
+.topbar.topbar{border-radius:999px;padding-inline:26px}
+@media(max-width:850px){.topbar.topbar{padding-inline:18px}.nav.nav.open{border-radius:30px}}

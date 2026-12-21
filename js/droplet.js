@@ -18,14 +18,17 @@ document.querySelectorAll('.btn,.contact-link,#theme-toggle,.menu-toggle,.skill-
 // 2. gelembung menu: tepi depan bergerak lebih cepat daripada tepi belakang
 const nav=document.querySelector('.nav');if(!nav)return;
 const drop=document.createElement('i');drop.className='droplet';drop.setAttribute('aria-hidden','true');nav.prepend(drop);
-let p=null,goal=null,run=false;
+let p=null,goal=null,run=false,idle;
 const tick=()=>{
+ if(!p){run=false;return}
  const right=goal.l>p.l;spring(p,'l',goal.l,right?.09:.22,.74);spring(p,'r',goal.r,right?.22:.09,.74);spring(p,'t',goal.t,.16,.74);
  const w=Math.max(30,p.r-p.l),squash=Math.max(.7,Math.min(1,(goal.r-goal.l)/w));
  drop.style.cssText=`opacity:1;width:${w}px;height:${goal.h*squash}px;transform:translate(${p.l}px,${p.t+goal.h*(1-squash)/2}px)`;
  run=Math.abs(goal.l-p.l)+Math.abs(goal.r-p.r)+Math.abs(goal.t-p.t)+Math.abs(p.vl)+Math.abs(p.vr)>.3;
  if(run)requestAnimationFrame(tick)};
-const aim=a=>{if(!a)return;goal={l:a.offsetLeft-12,r:a.offsetLeft+a.offsetWidth+12,t:a.offsetTop-9,h:a.offsetHeight+18};
+const aim=a=>{if(!a)return;
+ clearTimeout(idle);idle=setTimeout(()=>{drop.style.opacity=0;if(!run)p=null},2500);
+ goal={l:a.offsetLeft-12,r:a.offsetLeft+a.offsetWidth+12,t:a.offsetTop-9,h:a.offsetHeight+18};
  if(!p)p={l:goal.l,r:goal.r,t:goal.t};if(!run){run=true;requestAnimationFrame(tick)}};
 const pick=e=>aim(document.elementFromPoint(e.clientX,e.clientY)?.closest('.nav a:not(.contact-link)'));
 ['pointerover','pointerdown','pointermove'].forEach(n=>nav.addEventListener(n,pick,{passive:true}));
