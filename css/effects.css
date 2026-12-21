@@ -37,15 +37,3 @@ canvas{animation:appear 1.2s ease}@keyframes appear{from{opacity:0}}
 [data-theme="light"] .glass.gc.gc,[data-theme="light"] .contact .btn.glass.gc{border-color:rgba(109,40,217,.3)}
 [data-theme="light"] .contact .btn.glass.gc{color:#f5f0ff}
 @media(prefers-reduced-motion:reduce){.glass.gc:after{display:none}.glass.gc.gc{transform:none;transition:none}}
-
-/* Mode terang: latar lavender, teks gelap */
-html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875;--accent:#6d28d9;background:#f5f0ff}
-[data-theme="light"] body:before{opacity:1;background:radial-gradient(ellipse at 78% 24%,rgba(139,92,246,.38),transparent 48%),radial-gradient(ellipse at 8% 70%,rgba(167,139,250,.32),transparent 45%),radial-gradient(ellipse at 55% 100%,rgba(216,180,254,.5),transparent 45%),linear-gradient(160deg,#fbf9ff,#f1eaff 55%,#e9ddff)}
-[data-theme="light"] body:after{opacity:.6}
-[data-theme="light"] h1{text-shadow:none}
-[data-theme="light"] .topbar.glass{background:rgba(255,255,255,.66);border-color:rgba(109,40,217,.18)}
-[data-theme="light"] .topbar.glass.scrolled{background:rgba(255,255,255,.86)}
-[data-theme="light"] .float-card{background:rgba(255,255,255,.7);border-color:rgba(109,40,217,.2)}
-[data-theme="light"] .float-card small{color:#514875}
-[data-theme="light"] .hero-actions .btn.glass.gc{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff}
-[data-theme="light"] .contact{background:radial-gradient(ellipse at 70% 70%,rgba(139,92,246,.7),transparent 60%),linear-gradient(#2e1065,#3b1785)}
