@@ -91,3 +91,14 @@ html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875
  .float-card.fc1{top:auto;right:auto;bottom:2%;left:0}.float-card.fc2{top:4%;right:0;bottom:auto;left:auto}
  .hero .scroll-cue{display:none}
 }
+/* Tetesan air */
+.glass.gc.gc{transition:transform .5s cubic-bezier(.34,1.8,.5,1),box-shadow .35s,border-color .3s}
+.glass.gc.gc{box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 3px 0 6px -3px rgba(125,211,252,.5),inset -3px 0 6px -3px rgba(244,171,252,.5),inset 0 -6px 14px rgba(167,139,250,.2),0 8px 24px rgba(30,10,70,.18)}
+.float-card.glass,.project.glass{border-radius:26px}
+.float-card.glass.lit,.float-card.glass.pressed{animation:wobble 1.6s ease-in-out infinite}
+@keyframes wobble{0%,100%{border-radius:26px}33%{border-radius:34px 20px 30px 22px}66%{border-radius:20px 32px 22px 34px}}
+.droplet{position:absolute;left:0;top:0;z-index:-1;opacity:0;border-radius:999px;pointer-events:none;transition:opacity .25s;background:radial-gradient(ellipse 55% 35% at 32% 18%,rgba(255,255,255,.5),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.14),rgba(167,139,250,.08) 55%,rgba(216,180,254,.28));border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 -5px 12px rgba(167,139,250,.35),inset 2px 0 5px -2px rgba(125,211,252,.6),inset -2px 0 5px -2px rgba(244,171,252,.6),0 6px 18px rgba(30,10,70,.25)}
+.nav{isolation:isolate}
+@media(min-width:851px){.nav{position:relative}}
+.nav a:not(.contact-link){background:none}
+@media(prefers-reduced-motion:reduce){.droplet{display:none}.float-card.glass{animation:none!important}}
