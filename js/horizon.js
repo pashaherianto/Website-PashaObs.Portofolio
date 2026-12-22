@@ -4,7 +4,7 @@ const sec=document.querySelector('.contact');if(!sec)return;
 const LINKS=[['GitHub','https://github.com/pashaherianto',-.62,-.5],['Instagram','https://www.instagram.com/_pashrnt',-.24,-.76],
 ['LinkedIn','https://www.linkedin.com/in/muhammad-pasha-4059a7388',.24,-.64],['Email','mailto:pasha.herianto1@gmail.com',.62,-.42]];
 const box=document.createElement('div');box.className='horizon';const c=document.createElement('canvas'),g=c.getContext('2d');c.setAttribute('aria-hidden','true');box.append(c);sec.append(box);
-const stars=LINKS.map(([name,url,x,y])=>{const a=document.createElement('a');a.className='star-link';a.href=url;a.setAttribute('aria-label',name);a.innerHTML=`<span>${name} ↗</span>`;
+const stars=LINKS.map(([name,url,x,y])=>{const a=document.createElement('a');a.className='star-link';a.href=url;a.setAttribute('aria-label',name);a.innerHTML=`<img src="assets/icons/${name.toLowerCase()}.svg" alt="" draggable="false"><span>${name} ↗</span>`;
  if(url.startsWith('http')){a.target='_blank';a.rel='noopener noreferrer'}
  // di layar sentuh: ketukan pertama menampilkan label, ketukan kedua membuka tautan
  let type='';a.addEventListener('pointerdown',e=>type=e.pointerType);
