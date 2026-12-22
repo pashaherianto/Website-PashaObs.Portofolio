@@ -1,6 +1,6 @@
 // Liquid Glass: pantulan mengikuti mouse atau jari, plus efek tekan.
 (()=>{
-const SEL='.btn,.project,.float-card,.skill-list span,.service,.topbar,.about-visual,.nav .contact-link,#theme-toggle,.menu-toggle';
+const SEL='.btn,.project,.float-card,.skill-list span,.service,.topbar,.nav .contact-link,#theme-toggle,.menu-toggle';
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll(SEL).forEach(el=>{
  el.classList.add('glass');
