@@ -20,6 +20,13 @@ document.querySelectorAll(SEL).forEach(el=>{
  el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
  el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
 });
+// judul: kilau logam mengikuti pointer atau jari
+document.querySelectorAll('h1,h2').forEach(h=>{
+ const at=e=>{const r=h.getBoundingClientRect();h.style.setProperty('--hx',e.clientX-r.left+'px');h.style.setProperty('--hy',e.clientY-r.top+'px');h.classList.add('hot')};
+ h.addEventListener('pointermove',at,{passive:true});h.addEventListener('pointerdown',at,{passive:true});
+ const off=()=>{h.style.removeProperty('--hx');h.style.removeProperty('--hy');h.classList.remove('hot')};
+ h.addEventListener('pointerleave',off);h.addEventListener('pointerup',e=>e.pointerType!=='mouse'&&setTimeout(off,900));
+});
 const bar=document.querySelector('.topbar'),f=()=>bar.classList.toggle('scrolled',scrollY>30);
 addEventListener('scroll',f,{passive:true});f();
 })();

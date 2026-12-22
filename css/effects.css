@@ -260,3 +260,21 @@ html[data-theme="light"]{--bg:#f5f0ff;--paper:#fff;--ink:#1d1538;--muted:#514875
 .horizon{-webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
 footer{background:#2e1065;color:#c4b5e8}footer a{color:#e9ddff}
 @media(max-width:850px){.contact.contact{padding-top:250px}}
+
+/* Tipografi: huruf tinggi padat dengan isian logam */
+@font-face{font-family:"Bebas Neue";src:url(../assets/fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--m1:#fff;--m2:#a89fc9;--hl:#fff;--glow:139,92,246}
+[data-theme="light"]{--m1:#241552;--m2:#7c3aed;--hl:#c4b5fd;--glow:109,40,217}
+.contact{--m1:#fff;--m2:#b9a9ec;--hl:#fff;--glow:196,181,253}
+h1,h2,h3,.brand{font-weight:400;text-transform:uppercase}
+h1,h2{background:radial-gradient(circle 150px at var(--hx,-400px) var(--hy,-400px),var(--hl),transparent 72%),linear-gradient(180deg,var(--m1) 10%,var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;letter-spacing:.012em;filter:drop-shadow(0 4px 16px rgba(var(--glow),.28));transition:filter .4s}
+h1.hot,h2.hot,h1:hover,h2:hover{filter:drop-shadow(0 8px 26px rgba(var(--glow),.65)) drop-shadow(0 0 2px rgba(var(--glow),.5))}
+h1{font-size:clamp(54px,7.2vw,112px);line-height:.9;max-width:760px}
+h2{font-size:clamp(44px,5.4vw,84px);line-height:.92}
+h1 em,h2 .gradient-text{font-style:normal;background:linear-gradient(180deg,#f3ecff,#a78bfa 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme="light"] h1 em,[data-theme="light"] h2 .gradient-text{background-image:linear-gradient(180deg,#6d28d9,#c026d3)}
+.contact h2 .gradient-text{background-image:linear-gradient(180deg,#f3ecff,#a78bfa 85%)}
+h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:.03em;line-height:1;transition:text-shadow .3s}
+.project:hover h3,.project.lit h3,.service:hover h3{text-shadow:0 4px 18px rgba(var(--glow),.6)}
+.brand{font-size:21px;letter-spacing:.1em}
+.eyebrow.mono{font-family:"DM Sans",sans-serif;text-transform:lowercase;letter-spacing:.36em;font-size:13px;font-weight:400}

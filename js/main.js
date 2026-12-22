@@ -59,7 +59,7 @@ function sample(){
   const x=c.getContext('2d',{willReadFrequently:true}),walk=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT),range=document.createRange();
   let n;while(n=walk.nextNode()){const st=getComputedStyle(n.parentElement);x.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;x.textBaseline='middle';
     for(const m of n.data.matchAll(/\S+/g)){range.setStart(n,m.index);range.setEnd(n,m.index+m[0].length);const r=range.getBoundingClientRect();
-      x.fillText(st.textTransform==='uppercase'?m[0].toUpperCase():m[0],r.left,r.top+scrollY+r.height/2,r.width)}}
+      x.fillText(st.textTransform==='uppercase'?m[0].toUpperCase():st.textTransform==='lowercase'?m[0].toLowerCase():m[0],r.left,r.top+scrollY+r.height/2,r.width)}}
   const a=x.getImageData(0,0,W,H*2).data,all=[];
   for(let y=0;y<H*2;y+=4)for(let i=0;i<W;i+=4)if(a[(y*W+i)*4+3]>120)all.push([i,y]);
   const step=Math.max(1,all.length/(W<700?700:1600)),out=[];
